@@ -1,0 +1,6 @@
+FROM node:latest
+ENV BACKEND_URL=http://0.0.0.0:8000
+WORKDIR /index
+COPY frontend/ .
+RUN npm install
+CMD ["npm", "start"]
