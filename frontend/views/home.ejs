@@ -3,21 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>Submit details</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #111; color: white; text-align: center; margin: 50px auto; max-width: 480px; }
+        form { display: grid; gap: 12px; text-align: left; }
+        input, button { padding: 10px; font: inherit; }
+        button { cursor: pointer; }
+    </style>
 </head>
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: black;
-        color: white;
-        text-align: center;
-        margin-top: 50px;
-    }
-</style>    
 <body>
-    <h1>
-        This is the Home ('/') route 
-        Go to <a href="/api">/api</a> to see the data from the backend
-    </h1>
+    <h1>Submit your details</h1>
+    <form action="/submit" method="post">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+        <button type="submit">Submit</button>
+    </form>
+    <% if (message) { %><p><%= message %></p><% } %>
 </body>
 </html>

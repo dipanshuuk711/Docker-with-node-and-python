@@ -1,38 +1,31 @@
-let express = require('express');
-let app = express();
+const express = require('express');
+const app = express();
 
 app.set('view engine', 'ejs');
+app.use(express.urlencoded({ extended: false }));
 
-const url = process.env.BACKEND_URL || 'http://localhost:8000/api';
+const backendUrl = process.env.BACKEND_URL || 'http://localhost:8000/api';
 
-const fetchData = (...args) => {
-    import('node-fetch').then(({ default: fetch }) =>fetch(...args));
-}
-
-app.get('/', function(req, res){
-    res.render('home.ejs');
+app.get('/', (req, res) => {
+    res.render('home.ejs', { message: null });
 });
 
-app.get('/api', async function(req, res){
-    const options = {
-        method: 'GET',
-    };
-
-    await fetch(url, options)
-            .then(response => response.json())
-            .then(json => console.log(json))
-            .catch(err => console.error('error:' + err));
-        try {
-        const response = await fetch(url, options);
-        const data = await response.json();
-        res.render('index.ejs', data);
-        } catch(err){
-        console.error('error:' + err);
-        res.status(500).send('Error fetching data');
-        }
-
+app.post('/submit', async (req, res) => {
+    try {
+        const response = await fetch(backendUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name: req.body.name, password: req.body.password }),
+        });
+        const result = await response.json();
+        const message = response.ok ? 'Your details were saved.' : (result.error || 'Could not save your details.');
+        res.status(response.ok ? 200 : response.status).render('home.ejs', { message });
+    } catch (error) {
+        console.error('Could not reach backend:', error);
+        res.status(502).render('home.ejs', { message: 'Could not connect to the backend.' });
+    }
 });
 
-app.listen(3000, function(){
-    console.log('Server is running on http://localhost:8000/api');
+app.listen(3000, () => {
+    console.log('Frontend is running on http://localhost:3000');
 });
