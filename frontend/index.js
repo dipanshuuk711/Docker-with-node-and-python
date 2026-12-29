@@ -10,6 +10,17 @@ app.get('/', (req, res) => {
     res.render('home.ejs', { message: null });
 });
 
+app.get('/api', async (req, res) => {
+    try {
+        const response = await fetch(backendUrl);
+        const result = await response.json();
+        res.status(response.status).json(result);
+    } catch (error) {
+        console.error('Could not reach backend:', error);
+        res.status(502).json({ error: 'Could not connect to the backend.' });
+    }
+});
+
 app.post('/submit', async (req, res) => {
     try {
         const response = await fetch(backendUrl, {

@@ -33,7 +33,7 @@ docker-compose up --build -d
 Compose builds both images, creates the shared `app-network`, and starts the services in the background. The frontend waits for the backend container to start. The application is available at:
 
 - Frontend home: <http://localhost:3000/>
-- Frontend page that fetches backend data: <http://localhost:3000/api>
+- Frontend JSON proxy for backend data: <http://localhost:3000/api>
 - Flask backend JSON API: <http://localhost:8000/api>
 - Flask backend health greeting: <http://localhost:8000/>
 
